@@ -49,7 +49,7 @@ class SingleHeadAttention(nn.Module):
         weights = self.dropout(weights)
 
         out = torch.bmm(weights, V)           # (B, T, d_v)
-        return out, weights
+        return out, weights, scores
     
     
 def causal_mask(T: int, device: torch.device) -> torch.Tensor:
